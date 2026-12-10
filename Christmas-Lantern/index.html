@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Lantern — Spiritual Warfare</title>
+  <meta name="description" content="A relaxing interactive Christmas story to explore at your own pace: a lamplit house, a frozen pond, a sleigh ride, and the stable in Bethlehem.">
+  <meta name="theme-color" content="#183b30">
+  <style>
+    html,body{height:100%;margin:0}
+    body{display:grid;place-items:center;background:#183b30;color:#f6ecd4;font:1.1rem/1.5 Georgia,serif;text-align:center}
+    a{color:#f3c96b}
+  </style>
+  <!-- Short address for Christmas Lantern: /Christmas-Lantern. Other spellings
+       (/christmas-lantern, /christmaslantern...) reach it through /404.html.
+       It opens whatever version the Christmas Lantern card on games.html links to,
+       so it never needs editing when the game updates. -->
+  <script>
+  (function () {
+    var fallback = '/Christmas-Lantern/dist/';
+    var gone = false;
+    function go(url) { if (!gone) { gone = true; location.replace(url); } }
+    setTimeout(function () { go(fallback); }, 3000);
+    fetch('/games.html', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var link = doc.querySelector('a[href*="Christmas-Lantern/dist"]');
+        go(link ? new URL(link.getAttribute('href'), new URL('/games.html', location.href)).href : fallback);
+      })
+      .catch(function () { go(fallback); });
+  })();
+  </script>
+</head>
+<body>
+  <p>Opening <a href="/Christmas-Lantern/dist/">Christmas Lantern</a>…</p>
+</body>
+</html>

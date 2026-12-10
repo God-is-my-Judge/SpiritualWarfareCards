@@ -1,0 +1,205 @@
+{
+  "AS-IRV": {
+    "zip": "SWCG-AS-IRV.zip",
+    "sha256": "9537ff3aedbb41cab2b422766f2a9d7a8610926e0d74d4436bdb468baf82f432",
+    "size": 6535332,
+    "updated": "2026-11-30",
+    "source_fingerprint": "36853f80e3e2f52b73d8b5e1805b9dab1277297ecae5f40796b41ea8cb473838"
+  },
+  "BN-IRV": {
+    "zip": "SWCG-BN-IRV.zip",
+    "sha256": "f7d32c07fef3f9e3b24170b26686815e976a9e21a880d7a36262d06e56dbe0cd",
+    "size": 6403611,
+    "updated": "2026-11-30",
+    "source_fingerprint": "05f8321024125d6b382dc121f11565d11104eabade3ef45745dc0548d012fc9b"
+  },
+  "CEB-APSD": {
+    "zip": "SWCG-CEB-APSD.zip",
+    "sha256": "ca099e0951a260307ce0cb0472d55d8210d304c0112affe954a5a8784017174f",
+    "size": 3645347,
+    "updated": "2026-11-30",
+    "source_fingerprint": "1476949a2305cb53475f03754ef5554cd7166699532b01b8d020b38c95276c88"
+  },
+  "DE-ELB1905": {
+    "zip": "SWCG-DE-ELB1905.zip",
+    "sha256": "2fa28586aeefaf3be3574bb8697426c6569617ab1ae6c2c3edd404dc2325a67f",
+    "size": 3911560,
+    "updated": "2026-11-30",
+    "source_fingerprint": "4e9d4e6f1995022ed1b68240b596e943914166e2adc392ea13557415a9ab27fe"
+  },
+  "DE-LUT1912": {
+    "zip": "SWCG-DE-LUT1912.zip",
+    "sha256": "1caa0a9706658bfbcb591c0499b991ed7f75f4fb2ca0e21fc4c2032d3c0467e9",
+    "size": 3901977,
+    "updated": "2026-11-30",
+    "source_fingerprint": "0377a35b0065aea4faa1f02dc4582a4af203f12291818f9838ede9df8f3e7cf2"
+  },
+  "GU-IRV": {
+    "zip": "SWCG-GU-IRV.zip",
+    "sha256": "45fdfcbe85f5a9fd158ec5827889932a2efb906d56ee4b99b9f09281f0d51daf",
+    "size": 5200237,
+    "updated": "2026-11-30",
+    "source_fingerprint": "2d9ca116818f88787bfbc78d227d0ac412efc3436ae73a68fe07d48b92019182"
+  },
+  "HI-IRV": {
+    "zip": "SWCG-HI-IRV.zip",
+    "sha256": "441d187cab5da4b2993cacfb63d5762e1412f2f575b658d4cee53326e37da6a3",
+    "size": 6517084,
+    "updated": "2026-11-30",
+    "source_fingerprint": "edd740fee3770f4ee56d0097b6d72b9f63e539a19121ed6bcadab51949d42a4d"
+  },
+  "HIL-APSGD": {
+    "zip": "SWCG-HIL-APSGD.zip",
+    "sha256": "9e82e0fa2be701d2b077dc0b386c166a42cb4d56202e4adb8ea57d6ec86720fe",
+    "size": 3655093,
+    "updated": "2026-11-30",
+    "source_fingerprint": "f803980725bbb927a198bbb84f6bbbf8f71c9143e916e535bf3f13fcfd71c441"
+  },
+  "ILO-ULB": {
+    "zip": "SWCG-ILO-ULB.zip",
+    "sha256": "28bd7abbb052b5efd3dbfe7834555b9b25c1ea85d6d6435ccfa453fa5e946c3f",
+    "size": 3633800,
+    "updated": "2026-11-30",
+    "source_fingerprint": "b125282e969da4a0d09ea26b6698fc46232a909eafc7c6f322cc82941e2f5807"
+  },
+  "KN-IRV": {
+    "zip": "SWCG-KN-IRV.zip",
+    "sha256": "e431b3ee7c1d4a7d04c4cc200a5fedc04ae1984e5953862d20e43d964f1fab0a",
+    "size": 6691130,
+    "updated": "2026-11-30",
+    "source_fingerprint": "35832c8ce24d0c04a6bd1a9bee2e2c959dffee12b4bb92aa25381eec2d1dc376"
+  },
+  "ML-IRV": {
+    "zip": "SWCG-ML-IRV.zip",
+    "sha256": "3ecbe668939b380d69b303eb973bef2999233fcf8b98e47d843d4974933aae20",
+    "size": 6528501,
+    "updated": "2026-11-30",
+    "source_fingerprint": "8c7616aa3af71d65bac37c63629839e73757285fbf8e4d2acc40cd8b87cdbf31"
+  },
+  "ML-SVP1910": {
+    "zip": "SWCG-ML-SVP1910.zip",
+    "sha256": "00d605c234aa2ef933aeb715d1ebd25986bdc0acbba977434ad9bab13f29b074",
+    "size": 6472539,
+    "updated": "2026-11-30",
+    "source_fingerprint": "06859a3d84ed1de2d6b27b6dbeecf920995317da68455bc500499e3e1583ccc2"
+  },
+  "MR-IRV": {
+    "zip": "SWCG-MR-IRV.zip",
+    "sha256": "b8dc97cc5f9f99e3745b35286addc437073842bbe88d412f6f8e6d9e6343fe4f",
+    "size": 5881673,
+    "updated": "2026-11-30",
+    "source_fingerprint": "7347fbfc53e0701c77974289f1c016274ad6b611c7cb7b303e75fbe5413857d8"
+  },
+  "OR-IRV": {
+    "zip": "SWCG-OR-IRV.zip",
+    "sha256": "a7ef339434f35ec973ab1948284bcbba5cd824471e32526403601b275822d7bf",
+    "size": 5666152,
+    "updated": "2026-11-30",
+    "source_fingerprint": "a8557eb1bea05147b01e2308b4a3a7b1d218120a30206757e0b10213527b3ffc"
+  },
+  "PA-IRV": {
+    "zip": "SWCG-PA-IRV.zip",
+    "sha256": "53c3c399f245b51a6198435fb202e9d7cc51fc537bef9bef935cd3aad5919336",
+    "size": 5000862,
+    "updated": "2026-11-30",
+    "source_fingerprint": "798a38761adca775193af30fe9615cb3fa1ca6d67a67e46eb7c12adcfa4a802d"
+  },
+  "PT-BPM": {
+    "zip": "SWCG-PT-BPM.zip",
+    "sha256": "15b79ea177a8323dee4b475b90d6ea94572cbed86aeea828c4bf75f1cd488e26",
+    "size": 3931625,
+    "updated": "2026-11-30",
+    "source_fingerprint": "981d37978c7e1a02a925a8a8478a724499bf4a9aa1bedb44a6437b12a3875843"
+  },
+  "PT-NBV": {
+    "zip": "SWCG-PT-NBV.zip",
+    "sha256": "c9aa477f975501d39c733d048eb6a7919a4a3efcecdfbfaff624f404bac109a1",
+    "size": 3974595,
+    "updated": "2026-11-30",
+    "source_fingerprint": "e92da8b8aedc8b69be4b0254eba7c531513a3b7cb45a66f8a7ac19a0c086ea30"
+  },
+  "SW-NENO": {
+    "zip": "SWCG-SW-NENO.zip",
+    "sha256": "dfebb14687b9bfee4fefbe7d94b744ecb3c81a68728b63c0fdbb936b3b855bc2",
+    "size": 3585927,
+    "updated": "2026-11-30",
+    "source_fingerprint": "535a8c99959f64feca205497cae10ec7ba91b1569fdad38f8047e7eeccb758d3"
+  },
+  "TA-IRV": {
+    "zip": "SWCG-TA-IRV.zip",
+    "sha256": "b96c6397aaf4d5069e0cc95d2055bbe5e6568cdd34febe2f73e4d04257a52a49",
+    "size": 5463977,
+    "updated": "2026-11-30",
+    "source_fingerprint": "d4bc68479469ebba56b896bf8d282ee465f5f5f19cb6446c284ec1ec22bcc1f2"
+  },
+  "TE-IRV": {
+    "zip": "SWCG-TE-IRV.zip",
+    "sha256": "e20b928d50cbcfe8c7d93f7effe1c05bc42f0d8c46d08e0a1c4a8b7d2a882267",
+    "size": 8002377,
+    "updated": "2026-11-30",
+    "source_fingerprint": "9bd7d2ec801dca5dc5bbe51db33ed72e15d1dcebab1c57c5c3912ab4dafd37b4"
+  },
+  "TL-ULB": {
+    "zip": "SWCG-TL-ULB.zip",
+    "sha256": "60b54778a94c359ce24450ce1748e1a89695572e0f6e4028871e9270ba0c6ef7",
+    "size": 3684918,
+    "updated": "2026-11-30",
+    "source_fingerprint": "96d8cbfcda21b59640bb4178efdadf564e38f18bb8f069423a9d7e9c2976fa9b"
+  },
+  "UR-IRV": {
+    "zip": "SWCG-UR-IRV.zip",
+    "sha256": "0510809670dd465869ab506ef17466fea0810c5812fb0dd0d4223fc2e859a28a",
+    "size": 6550848,
+    "updated": "2026-11-30",
+    "source_fingerprint": "fc5d4a115a6ede349b9027e4016b24f14d35325eb4033c8cbcd6ece0c287dec3"
+  },
+  "CSB": {
+    "zip": "SWCG-English-Modern.zip",
+    "sha256": "7c7c2733c7039172252b8a5feaed4a2ce6545da709c20087da3cd2be4cb655f6",
+    "size": 5641073,
+    "updated": "2026-12-01",
+    "source_fingerprint": "c4edbd5c14880a0187aea6954428457fd28cde293a62ec7dae695e9042e4303a"
+  },
+  "CUV": {
+    "zip": "SWCG-Chinese-CUV.zip",
+    "sha256": "0a068ad71615724f9f337ce7877040cfac20310a0ff5c9e7a4757bd25e9c8c7c",
+    "size": 12953492,
+    "updated": "2026-11-30",
+    "source_fingerprint": "f292ad4db0f68d40e384de58e6d772ea6e00dd726d3ded22386994fd0508bff4"
+  },
+  "KJV": {
+    "zip": "SWCG-English-KJV.zip",
+    "sha256": "02a498ff7de65e7ca0493fd9049f071c20d44f2cb667ba217bd2e2d7306f69e4",
+    "size": 4466744,
+    "updated": "2026-11-25",
+    "source_fingerprint": "3e480181e4beb5a7f055fb91f8e810662af1f5a92c1183261056ee931af9f00c"
+  },
+  "LS": {
+    "zip": "SWCG-Francais-LS.zip",
+    "sha256": "dea977b91012668d20122c7d7fc22d63569470c9d3dc784b38edab31123adbb7",
+    "size": 5112915,
+    "updated": "2026-11-30",
+    "source_fingerprint": "bd7ef0ca120725616cdf80f4b2ce31c4517321c07d5f6677ba090ec7f889baea"
+  },
+  "RST": {
+    "zip": "SWCG-Russian-RST.zip",
+    "sha256": "d80b80aa0f63b0355634483451f1ffc5b8c0a48ae314a92257f798798cd36b03",
+    "size": 7058127,
+    "updated": "2026-11-30",
+    "source_fingerprint": "1b2ee06867ea32ee8efc726c2405fa54cb01e24390e667f633659961af168feb"
+  },
+  "RVR09": {
+    "zip": "SWCG-Espanol-RVR09.zip",
+    "sha256": "cf69726c21a0f35343078958453fa5b3e84366fe9174c7ea4058a111789c3f81",
+    "size": 7162679,
+    "updated": "2026-11-30",
+    "source_fingerprint": "11df35730f93978818338ad15d466c1a6983b70f07ae624814f8e71e63f69302"
+  },
+  "SVD": {
+    "zip": "SWCG-Arabic-SVD.zip",
+    "sha256": "36a411f6ecc78ce2632d6b526b787f440776fa6aa8952c0716594eb912c73d99",
+    "size": 7164670,
+    "updated": "2026-11-30",
+    "source_fingerprint": "d75815c3bde9862d0e1bc4503ad4912f861445a80223e75a3993701759d1ee33"
+  }
+}
