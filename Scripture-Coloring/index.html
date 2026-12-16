@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selah · Scripture Coloring</title>
+<meta name="description" content="A quiet place to color 37 scenes from Scripture, from the river in Eden to rain on Mount Carmel. Choose your colors, reflect on Scripture, and print or save your painting.">
+<meta name="theme-color" content="#f9f8f1">
+<link rel="icon" href="art/selah.svg">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="../A-Praying-Story/previews.css">
+<script data-goatcounter="https://swcg.goatcounter.com/count" async src="/vendor/goatcounter-count.js"></script>
+<script src="/download-count.js" defer></script>
+</head>
+<body>
+<div class="botanical left"></div><div class="botanical right"></div>
+<header><div class="mast">
+ <div class="brand"><img src="art/selah.svg" width="51" height="49" alt=""><span>Selah</span><div class="tag" data-word="tag">Scripture Coloring</div></div>
+ <div class="actions">
+  <label id="languageMenu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="language" aria-label="Language"></select><span data-icon="down"></span></label>
+  <button class="flat" id="help" data-icon="help" aria-label="How to color"><span data-word="help">How to color</span></button>
+  <i class="rule"></i>
+  <button class="flat" id="print" data-icon="print" aria-label="Print"><span data-word="print">Print</span></button>
+  <button class="primary" id="download" data-icon="save" aria-label="Download artwork"><span data-word="download">Download</span></button>
+ </div>
+</div></header>
+<main>
+ <section class="desk" aria-labelledby="title">
+  <div class="deskhead">
+   <div class="pagetitle">
+    <a id="gallery-link" href="gallery.html" aria-label="All coloring pages"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></a>
+    <h1 id="title">The Olive Press</h1><button id="choose" aria-label="Choose a coloring page" data-icon="down"></button>
+   </div>
+   <div class="tools" aria-label="Painting tools" role="group">
+    <button data-icon="undo" id="undo" aria-label="Undo" title="Undo (Ctrl or ⌘ Z)" disabled></button>
+    <button data-icon="redo" id="redo" aria-label="Redo" title="Redo (Ctrl or ⌘ Shift Z)" disabled></button>
+    <button data-icon="erase" id="erase" aria-label="Eraser" aria-pressed="false" title="Eraser (E)"></button>
+    <button data-icon="reset" id="reset" aria-label="Start over" title="Start over"></button>
+    <i class="rule"></i>
+    <button data-icon="minus" id="out" aria-label="Zoom out" title="Zoom out"></button>
+    <button id="scale" aria-label="Fit to page" title="Fit to page">100%</button>
+    <button data-icon="plus" id="in" aria-label="Zoom in" title="Zoom in"></button>
+    <button data-icon="expand" id="focus" aria-label="Expand canvas" title="Expand canvas" aria-pressed="false"></button>
+   </div>
+  </div>
+  <div class="paper"><div class="tagtool" id="erasing" hidden>Eraser on</div>
+   <div id="viewport">
+    <canvas width="1536" height="1024" aria-describedby="tips" aria-label="Color this illustration" tabindex="0" id="painting"></canvas>
+    <div id="loading" role="status">Opening page…</div>
+
+   </div>
+   <div class="scripture">
+    <blockquote id="verse"></blockquote>
+    <div class="citation"><i></i><span id="verseRef"></span><label class="select"><select id="translation" aria-label="Bible translation"></select><span data-icon="down"></span></label><i></i></div>
+    <p class="credit" id="credit"></p>
+    <details id="readingContext" hidden><summary id="contextRef"></summary>
+      <p id="contextVerse"></p><a id="contextLink" target="_blank" rel="noopener"></a>
+      <label><input type="checkbox" id="printContext"> <span data-word="printReading">Include in printout</span></label>
+    </details>
+   </div>
+  </div>
+  <div class="footline"><button class="quiet" id="lesson" data-icon="paint"><span data-word="lesson">Painting lesson</span></button><button class="quiet" id="meditate" data-icon="book"><span data-word="read">Read &amp; reflect</span></button>
+   <button class="quiet" id="inspire" data-icon="picture"><span data-word="example">Example</span></button><span id="progress"></span></div>
+ </section>
+ <aside id="paletteHome">
+  <section class="card palette" id="paletteCard">
+   <div class="preferences" id="pref">
+     <label class="switch"><span data-word="advanced">Advanced</span><input id="advanced" type="checkbox" aria-controls="advancedTools" autocomplete="off"><i></i></label>
+     <label class="select"><select id="outline" aria-label="Outlines after coloring"><option value="fine" data-word="fine">Fine lines</option><option value="full" data-word="full">Full lines</option><option value="off" data-word="off">Fade lines</option></select><span data-icon="down"></span></label>
+   </div>
+   <div id="advancedTools" hidden>
+    <div class="modes" role="group" aria-label="Tools">
+     <button id="paint" data-icon="paint"><span data-word="paint">Fill</span></button>
+     <button id="gradient" data-icon="gradient"><span data-word="gradient">Gradient</span></button>
+     <button id="texture" data-icon="texture"><span data-word="texture">Texture</span></button>
+     <button id="brush" data-icon="brush"><span data-word="brush">Brush</span></button>
+    </div>
+    <div id="gradbox" hidden>
+     <div class="pair"><button id="first"><i></i><span data-word="start">Start</span></button><button id="swap" aria-label="Reverse gradient colors">⇄</button><button id="second"><i></i><span data-word="end">End</span></button></div>
+     <label class="setting"><span data-word="width">Width</span> <input id="width" type="range" min="1" max="100" value="100"><output id="band">Whole</output></label>
+     <label class="setting"><span data-word="fade">Feather</span> <input id="fade" type="range" min="0" max="100" value="65"><output id="edge">65%</output></label>
+     <button id="cancelPoint" hidden><span data-word="cancel">Cancel first point</span></button>
+    </div>
+    <label class="setting" id="brushbox" hidden><span data-word="size">Size</span> <input id="size" type="range" min="1" max="80" value="12"><output id="px">12 px</output></label>
+    <div id="texturebox" hidden><label><span data-word="pattern">Pattern</span> <span class="select"><select id="pattern"></select><span data-icon="down"></span></span></label></div>
+    <label id="tintbox" class="setting" hidden><span data-word="opacity">Opacity</span> <input type="range" id="opacity" min="5" max="100" value="65"><output id="strength">65%</output></label>
+    <p id="hint" aria-live="polite"></p>
+    <div class="extras"><button id="protect" data-icon="lock"><span data-word="protect">Protect</span></button><button id="unlock" hidden>Clear</button><button id="study" data-icon="spark"><span data-word="study">Use example</span></button></div>
+   </div>
+   <div class="sectionhead">
+    <h2 data-word="colors">Colors</h2>
+    <label class="select"><select id="palettes" aria-label="Color palette"></select><span data-icon="down"></span></label>
+   </div>
+   <div class="swatches" id="colors" role="group" aria-label="Paint colors"></div>
+   <div class="mixrow"><button id="mix"><i class="colorwheel"></i><b style="font-weight:400" data-word="custom">Custom color</b><span data-icon="plus"></span></button><button id="sample" data-icon="dropper" aria-pressed="false" aria-label="Pick a color from your painting" title="Pick a color from your painting"></button></div>
+   <details id="paintSettings"><summary data-word="moreSettings">More settings</summary>
+    <fieldset><legend><span data-word="advanced">Advanced</span> · <span data-word="texture">Texture</span></legend>
+      <div id="materialOptions"></div></fieldset>
+    <div class="legacy" id="legacy"><a id="classic" href="classic.html" target="_blank" rel="noopener">Open the original watercolor edition ↗</a></div></details>
+  </section>
+  <section class="card gallery">
+   <div class="sectionhead"><h2 data-word="pages">Coloring pages</h2><button id="browse"><span data-word="all">View all</span></button></div>
+   <div id="pages"></div>
+  </section>
+ </aside>
+</main>
+<div id="safe" aria-hidden="true"></div>
+<div id="focusbar" role="group" aria-label="Colors" hidden>
+  <div class="floathead">
+    <button id="fcolor" aria-expanded="true" aria-controls="floatbody" title="Colors"><i></i></button>
+    <button id="grip" aria-label="Move palette" title="Move palette" data-icon="grip"></button>
+    <button id="compact" data-icon="minus" aria-label="Minimize"></button>
+    <button id="fclose" data-icon="shrink" aria-label="Exit"></button>
+  </div>
+  <div id="floatbody">
+    <div id="floatslot"></div>
+    <div class="floattools">
+      <button id="fundo" data-icon="undo" aria-label="Undo"></button>
+      <button id="fredo" data-icon="redo" aria-label="Redo"></button>
+      <button id="ferase" data-icon="erase" aria-label="Eraser"></button>
+      <button id="pan" data-icon="pan" aria-pressed="false" aria-label="Pan"></button>
+      <button id="fminus" data-icon="minus" aria-label="Zoom out"></button>
+      <button id="ffit" aria-label="Reset zoom">100%</button>
+      <button id="fplus" data-icon="plus" aria-label="Zoom in"></button>
+      <button id="moretools" data-icon="sliders" aria-label="Advanced" aria-pressed="false"></button>
+    </div>
+  </div>
+</div>
+<footer><div class="offline-links"><a href="downloads/Selah-Rain.zip" data-offline download>↓ ZIP · 1</a><a href="downloads/Selah-Worldwide.zip" data-offline download>↓ ZIP · 37</a></div><nav class="activity-links"><a id="card-game-link" lang="en" href="../play.html#play-downloads"><span class="activity-peek" data-preview="play" aria-hidden="true"></span><bdi id="card-game-text">Play Spiritual Warfare</bdi></a><a id="prayer-desk-link" href="../A-Praying-Story/"><span class="activity-peek" data-preview="prayer" aria-hidden="true"></span><bdi id="prayer-desk-text">Prayer cards</bdi></a><a class="play-return" id="journey-link" href="../Scripture-Journey/"><span class="activity-peek" data-preview="journey" aria-hidden="true"></span><bdi id="journey-label">Scripture Journey</bdi></a></nav>Selah · <span data-word="tag">Scripture Coloring</span></footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div class="sr" id="tips">Choose a color and tap any area to paint. Use the arrow keys to move between areas, Enter to color and Delete to erase. Pinch to zoom and drag to move around.</div>
+<div class="sr" id="status" aria-live="polite"></div>
+<dialog id="dialog" aria-labelledby="dialogtitle">
+ <div class="dialoghead"><h2 id="dialogtitle"></h2><button id="close" data-icon="close" aria-label="Close"></button></div>
+ <div id="content"></div>
+</dialog>
+<script src="pages.js"></script>
+<script src="collection.js"></script>
+<script src="readings.js"></script>
+<script src="world-readings.js"></script>
+<script src="world-studies.js"></script>
+<script src="webp-lossless.js"></script>
+<script src="paint.js"></script>
+<script src="translations.js"></script>
+<script src="viewport.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="paired-exports.js"></script>
+<script src="world-books.js"></script>
+<script src="../A-Praying-Story/site-language.js"></script><script src="../A-Praying-Story/offline.js"></script><script src="../A-Praying-Story/edition-labels.js"></script>
+<script src="../A-Praying-Story/previews.js"></script>
+<script src="catalog.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+.game-locale{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.35rem 1rem;margin:0 0 .4rem;min-width:0;font:500 .8rem/1.4 system-ui,sans-serif;color:#f2e4b8;letter-spacing:normal}
+.game-locale a{color:inherit;text-underline-offset:.25em}
+.game-locale label{border:1px solid #ead29766;border-radius:3rem;display:inline-flex;align-items:center;gap:.25em;padding:0 .65rem}
+.game-locale select{background:transparent;color:inherit;max-width:46vw;min-height:40px;margin:0;cursor:pointer;letter-spacing:0;text-transform:none;border:0;padding:0 .25rem;width:auto;font:inherit}
+.game-locale option{color:#fff;background:#182726}
+.game-locale small{color:#d0c9b5;font-size:.76rem}
+.masthead:has(.game-locale){flex-wrap:wrap;row-gap:.4rem}
+.masthead .game-locale{flex:1 0 100%}
+.main-shell>.game-locale{padding:6px 1.2rem}
+.lantern-consent{border-inline-start:2px solid #bca66d;color:#e3d5b3;padding-inline:1rem;margin-block:.3rem 1rem;font:normal .92rem/1.6 system-ui,sans-serif}
+[data-local-game] :is(p,h1,h2,h3,small,button,label,legend,.nav-item span,.eyebrow,.header-controls,.post-meta,.sidebar-label,.brand,.deck-tag,.actor-label){overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;white-space:normal;min-width:0}
+[data-local-game] :is(.main-shell,.app,.encounter,.game-layout,.dialog-head,.top-actions,.journey-bar,.pace-pill,.map-wrap,.board-top,.dv-panel,.dv-stage,.dv-order li,.dv-order li span,.dv-question,.card-top,.legend,.choice-list){min-width:0;overflow-wrap:anywhere}
+[data-local-game] .top-actions,[data-local-game] .header-controls,[data-local-game] .topbar,[data-local-game] .card-actions{flex-wrap:wrap;height:auto}
+[data-local-game] button:not(.stone,.op,.sudoku-cell){line-height:1.35}
+[data-local-game] :is(h1,h2,.dv-caption h2,.dv-eyebrow,.dv-chapter,.dv-guide,.dv-order,.dv-option){line-height:1.35;letter-spacing:normal}
+[data-local-game] :is(.nav-item,.topbar,.title-row,.brand,.main-shell>.topbar,.dv-caption,.dv-field-notes,.eyebrow){letter-spacing:normal}
+[data-local-game] .dv-order{direction:ltr}
+[data-local-game] .dv-order li span{direction:inherit}
+[data-local-game] .mode-bar{flex-wrap:wrap}
+[data-local-game] .setting-row{flex-wrap:wrap}
+[data-local-game] select{max-width:100%}
+[data-local-game] .verse{direction:ltr}
+[data-local-game] .dv-blank,[data-local-game] .dv-formula,[data-local-game] .dv-equation{direction:ltr}
+:is(:lang(ar),:lang(fa))[data-local-game] :is(.dv-panel,.dv-guide,.dv-verse,.dv-setting,.dv-engrave-question,.dv-order li span,.dv-caption,.dv-engrave-setting,.dv-engrave-verse,.dv-feedback,.dv-prompt,.dv-note){direction:rtl;text-align:start}
+@media(max-width:700px){
+  .main-shell>.game-locale{padding:8px 8px 0 50px;gap:5px 12px}
+  .game-locale{justify-content:flex-start}
+  [data-local-game] .header-controls{justify-content:center}
+  [data-local-game] .topbar{gap:8px;flex-wrap:wrap}
+  [data-local-game] .dv-hud{flex-wrap:wrap;gap:6px}
+  [data-local-game] .dv-order li{gap:4px}
+  [data-local-game] .top-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  [data-local-game] .journey-bar{flex-wrap:wrap}
+}
+@media print{.game-locale,.lantern-consent{display:none}}

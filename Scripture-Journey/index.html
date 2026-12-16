@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#153e38">
+<meta name="description" content="Free Scripture memorization in 28 languages. Learn a verse, one phrase at a time, with Day and Night cards or a passage of your own.">
+<title>Scripture Journey</title>
+<link rel="stylesheet" href="journey.css">
+</head>
+<body>
+<div id="view" aria-hidden="true"><img id="scene" alt="" fetchpriority="high"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="sprig" viewBox="0 0 40 40">
+    <g stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round">
+      <path d="M4 33Q13 29 20 34Q25 30 36 33M20 34Q21 18 15 11"/>
+      <path fill="currentColor" stroke="none" d="M19 22Q5 24 4 13Q16 12 19 22M20 28Q22 16 36 15Q34 28 20 28M19 16Q15 5 26 2Q28 11 19 16"/>
+      <path d="M2 22V30Q11 27 18 32M38 22V30Q29 27 22 32"/>
+    </g>
+  </symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="M10 2h4l.6 2.6 2.4 1.3 2.4-.8 2 3.5-1.9 1.9v3l1.9 1.9-2 3.5-2.4-.8-2.4 1.3L14 22h-4l-.6-2.6L7 18.1l-2.4.8-2-3.5 1.9-1.9v-3L2.6 8.6l2-3.5 2.4.8 2.4-1.3Z"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A10 10 0 0 1 9 3a9.5 9.5 0 1 0 11 12Z"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 3 9"/></symbol>
+  <symbol id="mix" viewBox="0 0 24 24"><path d="M3 6h2c7 0 7 12 14 12h2m-3 3 3-3-3-3M3 18h2q3 0 5-4m4-5q2-3 5-3h2m-3-3 3 3-3 3"/></symbol>
+</defs>
+</svg>
+<header>
+  <div class="brand" dir="ltr"><svg><use href="#sprig"/></svg>Scripture Journey</div>
+  <nav>
+    <label id="languages"><svg><use href="#globe"/></svg><span id="code"></span><select id="edition" data-label="language"></select></label>
+    <button id="gallery" data-label="gallery"><svg><use href="#gear"/></svg></button>
+    <a id="download" data-label="download" href="Scripture-Journey.zip" data-offline download><svg><use href="#down"/></svg></a>
+  </nav>
+</header>
+<main>
+  <article id="practice" class="paper">
+    <div class="toolbar">
+      <button id="library"><svg><use href="#pages"/></svg><span data-t="library"></span></button>
+      <button id="deckSide"></button>
+      <button data-label="random" id="surprise"><svg><use href="#mix"/></svg></button>
+    </div>
+    <div class="reference">
+      <button id="prevPart" data-label="previous"><svg class="prev"><use href="#next"/></svg></button>
+      <h1><button id="full" data-label="whole" dir="auto"></button></h1>
+      <button id="nextPart" data-label="next"><svg class="forward"><use href="#next"/></svg></button>
+    </div>
+    <div id="measure">
+      <span id="unitLabel"></span><bdi id="counter" dir="ltr"></bdi>
+      <div id="track"><span></span></div>
+      <label id="modePicker">
+        <span id="modeLabel" aria-hidden="true"></span>
+        <svg aria-hidden="true"><use href="#next"/></svg>
+        <select id="practiceMode" data-label="mode">
+          <option value="finish" data-t="finish"></option>
+          <option value="guided" data-t="guided"></option>
+          <option value="challenge" data-t="challenge"></option>
+        </select>
+      </label>
+    </div>
+    <div id="levels">
+      <button data-stage="0"><span>1</span><b data-t="phrases"></b></button>
+      <button data-stage="1"><span>2</span><b data-t="words"></b></button>
+      <button data-stage="2"><span>3</span><b data-t="type"></b></button>
+    </div>
+    <section id="work">
+      <div id="sentence" dir="auto" aria-live="polite"></div>
+      <textarea id="answer" dir="auto" data-label="recall" autocapitalize="off" autocomplete="off" spellcheck="false" autocorrect="off" rows="2" hidden></textarea>
+      <div class="actions">
+        <button id="restart" data-label="retry"><svg><use href="#reset"/></svg></button>
+        <span id="guide" role="status"></span>
+        <button id="hint" aria-controls="sentence"><svg aria-hidden="true"><use href="#eye"/></svg><span></span></button>
+      </div>
+      <div id="choices"></div>
+      <button class="primary" id="check" data-t="check" hidden></button>
+      <button class="primary" id="advance" hidden><span data-t="next"></span><svg class="forward"><use href="#next"/></svg></button>
+    </section>
+  </article>
+</main>
+<footer>
+  <button id="sources" data-t="credits"></button>
+  <a id="game"></a><a id="paint"></a><a id="pray"></a>
+</footer>
+<dialog id="panel" class="paper" aria-labelledby="panelTitle">
+  <div class="panelHead"><h2 id="panelTitle"></h2><button id="close" data-label="close">×</button></div>
+  <div id="inside"></div>
+</dialog>
+<script src="../Christmas-Lantern/dist/engine/road.js"></script>
+<script src="../Christmas-Lantern/dist/engine/exploration.js"></script>
+<script src="../A-Praying-Story/site-language.js"></script><script src="../A-Praying-Story/edition-labels.js"></script>
+<script src="../A-Praying-Story/display.js"></script>
+<script src="locales.js"></script>
+<script src="catalog.js"></script>
+<script src="verses.js"></script>
+<script src="practice.js"></script>
+<script src="../A-Praying-Story/offline.js"></script><script src="app.js"></script>
+</body>
+</html>
