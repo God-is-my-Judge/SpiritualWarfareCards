@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Spiritual Warfare</title>
+  <meta name="robots" content="noindex">
+  <!-- GitHub Pages serves this page for every address it can't find, and its
+       addresses are case-sensitive. Short addresses listed in SHORT are matched
+       ignoring case, hyphens, spaces and a trailing slash or .html, so
+       /christmas-lantern, /CHRISTMAS-LANTERN and /christmaslantern all open
+       Christmas Lantern. One more name after the address becomes its # part:
+       /selah-coloring/wise-men-worship opens that picture. Every path here is absolute: this page is served at
+       any depth. -->
+  <script>
+  (function () {
+    var SHORT = {
+      christmaslantern: '/Christmas-Lantern/',
+      selahcoloring: '/Scripture-Coloring/',
+      selahpainter: '/Scripture-Coloring/',
+      selah: '/Scripture-Coloring/',
+      scripturecoloring: '/Scripture-Coloring/'
+    };
+    var path = location.pathname;
+    try { path = decodeURIComponent(path); } catch (e) {}
+    var parts = path.toLowerCase().replace(/(\/index)?\.html?$/, '').split('/').filter(Boolean);
+    var key = (parts[0] || '').replace(/[^a-z0-9]/g, '');
+    var hash = location.hash || (parts[1] ? '#' + encodeURIComponent(parts[1]) : '');
+    // A missing file, such as an image, is still a missing file.
+    if (SHORT.hasOwnProperty(key) && parts.length < 3 && !/\.\w+$/.test(path.replace(/\.html?$/i, ''))) {
+      document.documentElement.className = 'redirecting';
+      // Keep ?... and #... so /christmas-lantern/#hymnal still opens the hymnal.
+      location.replace(SHORT[key] + location.search + hash);
+    }
+  })();
+  </script>
+  <style>
+    html,body{height:100%;margin:0}
+    body{display:grid;place-items:center;background:#fbf8f0;color:#14243d;font:1.05rem/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:0 1.5rem}
+    h1{font:400 2.2rem/1.2 Georgia,"Times New Roman",serif;margin:0 0 .6rem}
+    a{color:#123f74}
+    .redirecting body{visibility:hidden}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Page not found</h1>
+    <p>That address isn't on this site. Try the <a href="/play.html">card game</a> or <a href="/games.html">More Games</a>.</p>
+  </main>
+</body>
+</html>

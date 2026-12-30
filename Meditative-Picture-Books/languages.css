@@ -1,0 +1,168 @@
+[lang=zh-Hans] { --local-face: BookSimplifiedChinese }
+[lang=ja] { --local-face: BookJapanese }
+[lang=ko] { --local-face: BookKorean }
+[lang=yo] { --local-face: BookYoruba }
+:is(html, option):is([lang=zh-Hans],[lang=ja],[lang=ko],[lang=yo]) {
+  --sans: var(--local-face), Nunito, BookScript, system-ui, sans-serif;
+  --serif: var(--local-face), Selah, BookScript, Georgia, serif;
+  font-family: var(--sans);
+}
+html:is([lang=zh-Hans],[lang=ja],[lang=ko]) { line-break: strict }
+html[lang=ko] #book { word-break: keep-all }
+html[lang=yo] :is(.picture h2,.cover h1 > *) { letter-spacing: normal }
+/* Keep the phrase in bold distinct from the rest of each line. The Latin
+   base font is variable, but the Yoruba subsets have two fixed weights. */
+html[lang=yo] :is(.family-body,#prompt p,#book .notes,.caption p) { font-weight: 400 }
+.language {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  gap: 7px;
+  height: 44px;
+  color: var(--gold);
+  font-weight: 730;
+  max-width: 14rem;
+}
+.language select {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  font: inherit;
+}
+.language:focus-within { outline: 3px solid var(--gold); outline-offset: 1px }
+.top .language svg { flex: none; width: 22px; height: 22px }
+.translated .top .brand { font-family: var(--serif), system-ui; letter-spacing: normal }
+.translated .top nav { font-size: 14px }
+.translated .top nav > * { padding-inline: 9px }
+.translated .top nav .save { gap: 4px }
+.translated #book { justify-self: center }
+.translated .cover h1 { inset: 5% 5% auto; font-size: 9.8cqw; line-height: 1.24; letter-spacing: -.025em }
+.translated .cover h1 > * { white-space: nowrap }
+.translated .cover h1 em { font-size: 5.15cqw; line-height: 1.28; letter-spacing: 0 }
+.translated .cover h1 em::before, .translated .cover h1 em::after { flex-shrink: 1 }
+.translated .cover .title-end { font-size: 12.5cqw; line-height: 1.25; letter-spacing: -.018em }
+.translated .picture h2 {
+  left: 5%;
+  right: 5%;
+  white-space: nowrap;
+  letter-spacing: .02em;
+  line-height: 1.25;
+}
+.translated #people .picture h2, .translated #children .picture h2 { left: 14% }
+.translated #book .page { aspect-ratio: auto }
+.translated #book .caption { padding-inline: 5%; padding-bottom: 2cqw }
+.translated .caption blockquote { width: 100% }
+.translated #book .page .caption blockquote p {
+  white-space: normal;
+  font-size: var(--text-size, 4.9cqw);
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+}
+.translated #book .page .caption .little p {
+  white-space: pre-line;
+  font-size: var(--text-size, 6.1cqw);
+}
+.translated #book .page .paired .full p { font-size: var(--text-size, 4.48cqw) }
+.translated .caption cite {
+  max-width: 90%;
+  letter-spacing: 0;
+  font-size: 2.75cqw;
+  line-height: 1.42;
+  margin-top: 1.35cqw;
+  text-wrap: balance;
+}
+.translated .caption cite bdi { direction: ltr; white-space: nowrap }
+.translated :is(.bar h2,.notes h3,#prompt h3) { letter-spacing: normal }
+.translated #prompt p { font: 600 17px/1.55 var(--sans) }
+.translated .top .save:disabled { opacity: .65; cursor: progress }
+.translated #family .save { display: inline-block; margin-top: 1em }
+.translated #thumbnails { grid-template-columns: repeat(auto-fill,minmax(min(168px,40%),1fr)) }
+.translated #thumbnails button { overflow-wrap: anywhere; min-width: 0 }
+.translated .family-body { text-align: start; overflow-wrap: anywhere }
+.translated .notes { text-align: start }
+.translated .print-credits::before { display: none }
+html[dir=rtl] :is(.picture h2,.caption p,.cover h1 > *) { letter-spacing: normal }
+html[dir=rtl] #back svg { transform: none }
+html[dir=rtl] :is(#forward,#start) svg { transform: scaleX(-1) }
+html[dir=rtl] :is(.folio) { right: auto; left: 4cqw }
+html[dir=rtl] #book .page .caption blockquote p { line-height: 1.68 }
+html[dir=rtl] .site span { display: inline-block; transform: scaleX(-1) }
+html[lang=km] #book .page .caption blockquote p { line-height: 1.55; letter-spacing: normal }
+html[lang=km] :is(.picture h2,.cover h1 > *) { letter-spacing: normal; line-height: 1.45 }
+@media (max-width: 1180px) {
+  .top nav { gap: 5px }
+  .top nav > * { padding-inline: 8px }
+  .top .brand { font-size: 18px }
+}
+@media (max-width: 1040px), (max-aspect-ratio:19/20) {
+  .top nav, .translated .top nav { gap: 0 }
+  .top nav > *, .translated .top nav > * { min-width: 44px; padding-inline: 0; justify-content: center }
+  .top nav :is(a,button) span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  .top nav .language { padding-inline: 12px }
+}
+@media (max-width: 740px) {
+  .top { padding-inline: 12px 6px }
+  .top .brand span { line-height: 1.22; max-width: min(12em, 100vw - 300px) }
+  .top nav #language-name { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  .top nav .language { padding: 0; width: 44px }
+  .translated #mode { max-width: calc(var(--side) - 98px) }
+  .translated #mode button { font-size: 14px; line-height: 1.25; white-space: normal; padding: 4px 8px; overflow-wrap: anywhere }
+  .translated .caption cite { font-size: 3.3cqw }
+  .translated .paired .full cite { font-size: 3cqw }
+}
+@media (max-width: 508px) {
+  .top .brand { font-size: 15px }
+  .top .brand span { max-width: 7em }
+}
+@media (max-width: 410px) {
+  .top .brand span { display:none }
+  .top nav .language { width: auto; max-width: calc(100vw - 245px); padding: 0 6px; gap: 4px }
+  .top nav #language-name { position: static; clip-path: none; height: auto; width: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px }
+  .translated #mode button { font-size: 13px; padding: 4px 6px }
+}
+@media screen and (max-aspect-ratio:5/8) and (min-height:560px) {
+  .translated #book .page .caption blockquote.full p { font-size: var(--text-size, 5.8cqw) }
+  .translated #book .page .caption blockquote.little p { font-size: var(--text-size, 7cqw) }
+  .translated .caption cite { font-size: 3.65cqw }
+}
+@media (max-height:570px) and (orientation:landscape) {
+  .top nav .language { width:44px; padding:0 }
+  .top nav #language-name, .top .brand span { display:none }
+  .translated #mode { max-width:70px }
+  .translated #mode button { width:64px; max-width:64px; padding:3px; font-size:11px }
+  .translated #back, .translated #forward, .translated #under { right: auto; inset-inline-end: 3px }
+  .translated #back, .translated #forward { inset-inline-end: 13px }
+  html[dir=rtl] .top { left:auto; right:7px }
+  .translated .caption cite, .translated .paired .full cite { font-size: 2.65cqw }
+}
+@media print {
+  .translated #book { max-width: none !important }
+  /* A print link may open from any page, before the screen reader has
+     measured the cover. Keep its lines within the painting in that case. */
+  .translated #book .cover h1 > span:nth-child(2) { font-size: 8cqw !important }
+  .translated[lang=mg] #book .cover h1 > span:nth-child(2) { font-size: 6cqw !important }
+  .translated #book .cover .title-end { font-size: 10cqw !important }
+  .translated[lang=ml] #book .cover .title-end { font-size: 8cqw !important }
+  .translated #book .page .caption { height: 33.33cqw; min-height: 0 !important }
+  .translated #book .page .caption blockquote.full p { font-size: 3.75cqw; line-height:1.29 }
+  .translated #book .page .paired blockquote.full p { font-size: 3.3cqw }
+  .translated[lang=ta] #book .page .caption blockquote.full p { font-size: 3.5cqw }
+  .translated:is([lang=ta],[lang=ml]) #book .page .paired blockquote.full p { font-size: 3.05cqw }
+  .translated #book .page .caption cite { font-size: 2.45cqw; line-height: 1.3 }
+  .translated #book .picture h2 { font-size:6.8cqw }
+  .translated[lang=mg] #book #morning .picture h2 { font-size:4.85cqw }
+  .translated[lang=id] #book #waters .picture h2 { font-size: 5.45cqw }
+  .translated #book .notes { font-size: 12pt; line-height: 1.32 }
+  .translated #book .notes h3 { font-size: 19pt }
+  .translated #book .print-credits { font-size: 9.5pt; line-height: 1.28 }
+  .translated #book .prompts .kicker { letter-spacing: normal }
+  .translated #book .prompts h2 { font-size: 21pt; letter-spacing: normal }
+  .translated #book .prompts ol { font-size: 12pt; padding-inline: .36in 0; line-height: 1.28 }
+  .translated #book .prompts li { padding-inline: .1in 0 }
+  .translated[lang=km] #book .page .caption blockquote.full p,
+  .translated[dir=rtl] #book .page .caption blockquote.full p { line-height:1.5 }
+  .translated[lang=km] #book .prompts ol, .translated[dir=rtl] #book .prompts ol { height: 6.36in; font-size: 11.5pt; line-height: 1.48 }
+}

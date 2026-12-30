@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061a32">
+  <meta name="description" content="A free picture book to read aloud. Explore the moon, sparrows, the sea and the welcome of Jesus through 28 paintings and short Bible readings.">
+  <title>Bible Verses for Exploring the Universe</title>
+  <link rel="icon" href="book.svg">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="Universe/fonts/scripts.css">
+  <link rel="stylesheet" href="languages.css">
+  <script defer src="Universe/languages.js"></script>
+  <script defer src="Universe/editions.js"></script>
+  <script defer src="Universe/book.js"></script>
+  <script defer src="localize.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.5C9.7 18.6 2 13.1 2 8.5a5.4 5.4 0 0 1 10-2.8 5.4 5.4 0 0 1 10 2.8c0 4.6-7.7 10.1-10 12Z"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2.5v13m-5-5 5 5 5-5M3 15.5v3A2.5 2.5 0 0 0 5.5 21h13a2.5 2.5 0 0 0 2.5-2.5v-3"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3M9 21v-6H3m18 0h-6v6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3.5 4v6h6M4 9a8.5 8.5 0 1 1 .5 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header class="top">
+    <a class="brand" href="#cover" aria-label="Meditative Picture Books, back to the cover">
+      <img alt="" src="book.svg" width="40" height="40">
+      <span>Meditative Picture Books</span>
+    </a>
+    <nav aria-label="Book tools">
+      <label class="language" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
+        <span id="language-name" aria-hidden="true"></span>
+        <select id="language" aria-label="Language"></select>
+      </label>
+      <button id="browse" aria-haspopup="dialog" aria-label="Pages" title="Pages"><svg aria-hidden="true"><use href="#grid"/></svg><span>Pages</span></button>
+      <button id="adults" aria-haspopup="dialog" aria-label="For grown-ups" title="For grown-ups"><svg aria-hidden="true"><use href="#heart"/></svg><span>For grown-ups</span></button>
+      <a class="save" href="Universe/Bible-Verses-for-Exploring-the-Universe.pdf" download aria-label="Download the full book as a PDF" title="Download the full book as a PDF"><svg aria-hidden="true"><use href="#download"/></svg><span>Save PDF</span></a>
+      <button id="screen" aria-label="Full screen" title="Full screen" hidden><svg aria-hidden="true"><use href="#expand"/></svg></button>
+    </nav>
+  </header>
+
+  <main id="reader">
+    <div id="book">
+      <article id="cover" class="leaf cover active">
+        <img src="Universe/art/00-cover.webp" class="painting" alt="A toddler beside Mom points toward the moon over a winding river." fetchpriority="high">
+        <h1>
+          <span class="sparkles" aria-hidden="true">✦</span>
+          <span>Bible Verses</span>
+          <em>for Exploring the</em>
+          <span class="title-end">Universe</span>
+        </h1>
+      </article>
+    </div>
+    <button class="turn" id="back" aria-label="Previous page" title="Previous page" hidden><svg aria-hidden="true"><use href="#next"/></svg></button>
+    <button class="turn" id="forward" aria-label="Next page" title="Next page" hidden><svg aria-hidden="true"><use href="#next"/></svg></button>
+    <div id="under">
+      <button id="start">Open the book <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <div id="mode" role="group" aria-label="Reading length" hidden>
+        <button id="first" aria-pressed="false">First words</button>
+        <button id="whole" aria-pressed="true">Whole page</button>
+      </div>
+    </div>
+    <div class="sr-only" role="status" id="announce" aria-atomic="true"></div>
+  </main>
+  <noscript><a href="Universe/Bible-Verses-for-Exploring-the-Universe.pdf">Open the complete picture book (PDF)</a></noscript>
+
+  <dialog id="contents" aria-labelledby="page-heading">
+    <div class="bar">
+      <h2 id="page-heading">Find a page</h2>
+      <button aria-label="Close pages" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="thumbnails"></div>
+  </dialog>
+  <dialog id="family" aria-labelledby="family-heading">
+    <div class="bar">
+      <h2 id="family-heading">For grown-ups</h2>
+      <button aria-label="Close reading guide" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="family-body">
+      <section id="prompt">
+        <h3></h3>
+        <p></p>
+        <div id="passages"></div>
+      </section>
+      <div id="letter">
+        <h3>Reading side by side</h3>
+        <p>Start wherever a little finger lands. Point to the bird, the moon or the child in yellow. Read the bold words slowly. Wait for a look, a sound or a small hand to reach back. One page can be enough.</p>
+        <p>Look for the big word in the verse. On page 10, look for the constellation’s name. Take turns reading the bold words and the rest of the page. Try Sun and Moon together. Can you hear what stays the same when day turns to night?</p>
+        <p>When you see a sparrow tomorrow, bring back the words of Jesus. Pause to pray together. <em>Father, thank you for feeding the birds. Thank you for feeding us.</em></p>
+        <h3>The child in Mary’s arms</h3>
+        <p>Look again at that little face on page 26. This baby grew up, died for our sins and rose again (1 Corinthians 15:3–4). The same Jesus who welcomes the children on the last page is the Son who</p>
+        <blockquote>… upholds all things by the word of His power …<cite>Hebrews 1:3 (LSB)</cite></blockquote>
+      </div>
+      <p class="screen-note">Choose <b>First words</b> for one short phrase, or <b>Whole page</b> for the longer reading. Swipe or use the arrow keys to turn pages. Tap the heart on any page for a question, a prayer or something to find.</p>
+      <details>
+        <summary>About the book and Scripture credits</summary>
+        <div id="credits">
+          <p>The readings below the pictures are Scripture. An ellipsis (…) marks words left out. Bold type and line breaks help with reading aloud.</p>
+          <p>With gratitude to Rebecca Lutzer and illustrator Mary Eakin for <a href="https://www.harvesthousepublishers.com/books/abc-bible-verses-for-little-ones-9780736973434/" target="_blank" rel="noopener"><em>ABC Bible Verses for Little Ones</em></a>, the inspiration for this independent book. The paintings were created for this book with OpenAI’s image generation tools.</p>
+          <p>Scripture quotations marked CSB have been taken from the Christian Standard Bible®, Copyright © 2017 by Holman Bible Publishers. Used by permission. Christian Standard Bible® and CSB® are federally registered trademarks of Holman Bible Publishers.</p>
+          <p>Scripture quotations taken from the (LSB®) Legacy Standard Bible®, Copyright © 2021 by The Lockman Foundation. Used by permission. All rights reserved. Managed in partnership with Three Sixteen Publishing Inc. <a href="https://www.lsbible.org/" target="_blank" rel="noopener">LSBible.org</a> and <a href="https://316publishing.com/" target="_blank" rel="noopener">316publishing.com</a>.</p>
+          <p>BSB readings are from the <a href="https://berean.bible/terms.htm" target="_blank" rel="noopener">Berean Standard Bible</a>, public domain.</p>
+        </div>
+      </details>
+      <a href="../spiritual-armor.html#library" class="site">Library at SpiritualWarfareCards.com <span aria-hidden="true">→</span></a>
+    </div>
+  </dialog>
+</body>
+</html>

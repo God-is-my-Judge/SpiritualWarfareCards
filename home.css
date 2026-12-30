@@ -1,0 +1,216 @@
+/* The homepage uses the main site's navigation, type, theme and controls. */
+:root { --bronze: #88531b; }
+[data-theme="night"] { --bronze: #f4c580; }
+main .eyebrow { color: var(--bronze); }
+main h2, .section-heading h2 {
+  margin: .22em 0 .36em;
+  font-size: clamp(2.1rem, 4.4vw, 3.55rem);
+  font-weight: 500;
+  letter-spacing: -.037em;
+  text-wrap: balance;
+}
+main h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -.025em; }
+main p { text-wrap: pretty; }
+main a { text-underline-offset: .18em; }
+main :focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+.text-link { display: inline-block; font-weight: 720; font-size: .95rem; color: var(--blue); text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+.text-link span { display: inline-block; margin-left: .2em; }
+.lead { font-size: clamp(1rem, 1.5vw, 1.13rem); color: var(--ink-soft); }
+
+/* Both paintings include the title. Keep its baseline clear of the copy and
+   the fixed nav, even on short screens and when the announcement is closed. */
+.hero {
+  --title-end: clamp(22.5vw, 100svh - 470px, 40vw);
+  position: relative;
+  min-height: 0;
+  margin-top: 70px;
+  padding: var(--title-end) 0 0;
+  background: #071931;
+  isolation: isolate;
+}
+.hero-backdrop {
+  inset: calc(var(--title-end) - 40.6vw) 0 auto;
+  aspect-ratio: 2090 / 1491;
+  background-size: cover;
+  background-position: center;
+  transform-origin: 50% 57%;
+  transform: scale(calc(1 + var(--hero-progress, 0) * .04));
+  z-index: -2;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, transparent calc(var(--title-end) - 3vw),
+      rgb(7 22 40 / .69) calc(var(--title-end) + 36px),
+      rgb(7 24 45 / .92) calc(var(--title-end) + 188px), #071931);
+}
+.home-intro { width: 100%; text-align: center; padding: 41px 18px 14px; color: #fffbf0; }
+.home-intro .eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 17px;
+  color: #ffda8f;
+  font-size: clamp(.67rem, 1vw, .81rem);
+  letter-spacing: .16em;
+  text-shadow: 0 1px 5px #081a2b;
+}
+.home-intro .eyebrow::before, .home-intro .eyebrow::after {
+  content: "";
+  width: min(8vw, 84px);
+  height: 1px;
+  background: currentColor;
+  opacity: .72;
+}
+.situations { max-width: 620px; margin: 11px auto 6px; font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.5; text-wrap: balance; }
+.situations span { display: inline-block; }
+.home-question { margin: 7px auto 20px; font: italic clamp(1.75rem, 3vw, 2.85rem)/1.16 var(--font-display); letter-spacing: -.025em; text-wrap: balance; }
+.home-intro .btn-primary { background: #fffcf4; }
+.home-intro .btn-amazon { background: #ffbc50; color: #172433 !important; }
+.play-facts { color: #d5dfec; margin: 12px auto 0; font-size: .86rem; }
+.play-facts span { color: #ffce7d; margin: 0 .55em; }
+.watch-link { display: inline-block; margin-top: 5px; padding: 6px; color: #ffda8f; font-size: .8rem; font-weight: 650; text-decoration: none; }
+.watch-link span { margin-left: .4em; }
+.watch-link:hover { text-decoration: underline; }
+
+/* The video and the three steps describe the same round. */
+main .section[id] { scroll-margin-top: 70px; }
+.round, .example { display: grid; gap: clamp(36px, 7vw, 98px); align-items: center; }
+.round { max-width: 950px; grid-template-columns: minmax(228px, 31%) minmax(0, 1fr); }
+.round video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 22px;
+  background: #071931;
+  box-shadow: var(--shadow);
+}
+.round-steps { margin: 22px 0; padding: 0; counter-reset: steps; list-style: none; }
+.round-steps li { position: relative; padding: 14px 0 14px 51px; border-top: 1px solid var(--line); color: var(--ink-soft); }
+.round-steps strong { color: var(--ink); }
+.round-steps li::before {
+  counter-increment: steps;
+  content: counter(steps);
+  position: absolute;
+  left: 0;
+  top: 10px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--bronze);
+  border: 1px solid color-mix(in srgb, var(--bronze) 45%, transparent);
+  font: bold 1.15rem var(--font-display);
+}
+.round-links { display: flex; align-items: center; flex-wrap: wrap; gap: 15px 24px; }
+
+/* These are page renders from the English Day PDFs, including their credits. */
+.example { grid-template-columns: 1fr 1fr; }
+.example-copy blockquote { margin: 1.45em 0 0; border-left: 2px solid var(--gold); padding-left: 22px; }
+.example-copy blockquote p { font: italic clamp(1.26rem, 2vw, 1.6rem)/1.38 var(--font-display); }
+.example-copy blockquote a { margin-top: 9px; font-size: .88rem; }
+.hand { margin: 0; text-align: center; }
+.hand-cards { position: relative; aspect-ratio: 1.06; }
+.hand-cards a {
+  position: absolute;
+  display: block;
+  top: 7%;
+  width: 43%;
+  border-radius: 5% / 3.57%;
+  box-shadow: 0 12px 26px #15223a35, 0 2px 4px #15223a26;
+  transform: rotate(var(--angle));
+  transition: transform .3s;
+  cursor: zoom-in;
+}
+.hand-cards img { width: 100%; height: auto; border-radius: inherit; }
+.hand-cards [data-card="john"] { --angle: -10deg; left: 7%; }
+.hand-cards [data-card="james"] { --angle: 9deg; right: 7%; }
+.hand-cards [data-card="dishes"] { --angle: -3deg; top: 53%; left: 22%; width: 56%; border-radius: 3.57% / 5%; }
+.hand-cards a:is(:hover,:focus-visible) { transform: translateY(-8px) rotate(calc(var(--angle) * .7)); }
+.hand figcaption { margin-top: 1em; font-size: .9rem; color: var(--ink-soft); }
+.card-reader { max-width: 94vw; max-height: 96dvh; padding: 0; border: 0; color: white; background: transparent; }
+.card-reader::backdrop { background: rgb(4 13 25 / .85); }
+.card-reader form { text-align: right; }
+.card-reader button { min-height: 44px; border: 0; background: none; color: white; cursor: pointer; }
+.card-reader button span { font-size: 1.5rem; margin-left: .25em; vertical-align: middle; }
+.card-reader img { max-height: calc(94dvh - 54px); margin: auto; border-radius: 10px; }
+html:has(.card-reader[open]) { overflow: hidden; }
+
+/* Carry the John 13 example into prayer, memorization and play. */
+.after-game { margin: 0 auto clamp(30px, 3.6vw, 46px); max-width: 850px; text-align: center; }
+.after-game h2 { margin: .4em 0; font-size: clamp(2rem, 3.75vw, 3.1rem); line-height: 1.15; }
+.after-game p:not(.eyebrow) { max-width: 675px; margin: auto; color: var(--ink-soft); font-size: 1.08rem; text-wrap: balance; }
+.after-game blockquote { margin: 1.12em auto 0; color: var(--blue); font: italic clamp(1.3rem, 2.3vw, 1.7rem)/1.3 var(--font-display); }
+.after-game cite, .quote-band cite { display: block; margin-top: 10px; font: 700 .76rem/1.5 var(--font-body); text-transform: uppercase; letter-spacing: .12em; }
+.pathways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 26px); }
+.pathways article { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; }
+.path-art { display: block; border-radius: 19px 19px 0 0; overflow: hidden; }
+.path-art img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; transition: transform .65s; }
+.prayer-art img { object-position: center 94%; }
+.path-art:hover img { transform: scale(1.04); }
+.pathways article > div { display: flex; flex-direction: column; align-items: start; flex: 1; padding: clamp(17px, 2.2vw, 27px); }
+.pathways h3 { font-size: clamp(1.8rem, 3.2vw, 2.25rem); font-weight: 500; }
+.pathways p { margin: .85em 0 1.2em; color: var(--ink-soft); }
+.pathways p a { color: var(--blue); text-decoration-color: color-mix(in srgb, currentColor 44%, transparent); }
+.pathways .text-link { display: inline-flex; align-items: center; gap: .25em; margin-top: auto; }
+
+/* The sword art comes from the two sides of the actual Scripture deck. */
+.decks .section-heading p:not(.eyebrow) { font-size: 1.06rem; max-width: 580px; margin: auto; }
+.side { padding: clamp(26px, 3.5vw, 48px) 29% clamp(26px, 3.5vw, 48px) clamp(22px, 3.5vw, 48px); border-radius: 18px; background: var(--side-color) var(--sword) no-repeat right center / auto 100%; }
+.day-side { --side-color: white; --sword: url("images/home/day-sword.png"); color: #0e3560; }
+.night-side { --side-color: black; --sword: url("images/home/night-sword.png"); color: #ffdb95; }
+.side h3 { color: inherit; font-size: clamp(2.6rem, 4.2vw, 3.5rem); font-weight: 500; }
+.side p { margin: 12px 0 22px; font-size: 1.05rem; }
+.day-side .btn { background: #123f74; color: #fff; }
+.night-side .btn { background: #ffcd77; color: #2a1709; }
+.download-row { margin-top: 2rem; text-align: center; }
+.download-row .text-link { margin-top: .6em; text-wrap: balance; }
+.community .container { max-width: 690px; text-align: center; }
+.community p { color: var(--ink-soft); }
+.community-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 34px; margin-top: 1.3em; }
+.quote-band { background: #102f50; color: #fff2d9; }
+.quote-band blockquote { max-width: 760px; font-size: clamp(1.5rem, 3vw, 2.35rem); text-wrap: balance; }
+.quote-band cite { color: #f8d99c; margin-top: 1.4em; }
+
+@media (max-width: 900px) {
+  .hero { --title-end: 40vw; }
+  .round, .example { gap: 32px; }
+  .home-intro { padding-block: 39px 14px; }
+  .side { padding-right: 27%; }
+}
+@media (min-width: 741px) and (max-width: 900px) {
+  .pathways .text-link { font-size: .84rem; }
+}
+@media (max-width: 740px) {
+  .section { padding-block: 50px; }
+  .home-intro { padding: min(14vw, 68px) 16px 19px; }
+  .hero::before { background: linear-gradient(transparent var(--title-end), rgb(7 25 49 / .76) calc(var(--title-end) + 14vw), #071931 71vw); }
+  .home-intro .eyebrow { letter-spacing: .1em; font-size: .65rem; text-wrap: balance; }
+  .home-intro .eyebrow::before, .home-intro .eyebrow::after { display: none; }
+  .home-question { max-width: 420px; margin: 12px auto 23px; }
+  .home-intro .btn { padding: 10px 16px; min-height: 46px; font-size: .87rem; }
+  .situations { margin-top: 12px; max-width: 410px; }
+  .round, .example, .deck-stage, .pathways { grid-template-columns: 1fr; }
+  .round, .example { width: min(90%, 530px); }
+  .round { gap: 28px; }
+  .round video { width: min(72%, 255px); justify-self: center; }
+  .hand { width: min(100%, 412px); justify-self: center; }
+  .pathways, .decks .container { width: min(100%, 520px); margin-inline: auto; }
+  .pathways { gap: 24px; }
+  .pathways article > div { padding: 22px; }
+  .decks .container { padding-inline: 17px; }
+  .side { padding-right: min(30%, 144px); }
+  .after-game { padding-inline: 5px; }
+}
+@media (max-width: 390px) {
+  .home-intro .cta-row { gap: 7px; }
+  .home-intro .btn { font-size: .8rem; padding-inline: 11px; }
+  .side .btn { font-size: .82rem; padding-inline: 15px; }
+  .play-facts { font-size: .78rem; }
+}

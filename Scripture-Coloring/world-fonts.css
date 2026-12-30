@@ -1,0 +1,27 @@
+/* Also embedded in the standalone files. Prefer the regional face even if
+   the selected Bible and the language of the painting instructions differ. */
+@font-face{font-family:SelahWorld;src:url(fonts/khmer.woff);unicode-range:U+1780-17FF,U+19E0-19FF;font-display:swap}
+@font-face{font-family:SelahWorld;src:url(fonts/latin.woff);font-display:swap}
+@font-face{font-family:SelahUrdu;src:url(fonts/urdu.woff);font-display:swap}
+@font-face{font-family:SelahEthiopic;src:url(fonts/ethiopic.woff);font-display:swap}
+@font-face{font-family:SelahHans;src:url(fonts/hans.woff);font-display:swap}
+@font-face{font-family:SelahJapanese;src:url(fonts/japanese.woff);font-display:swap}
+@font-face{font-family:SelahKorean;src:url(fonts/korean.woff);font-display:swap}
+
+:lang(ur-Arab){--local-face:SelahUrdu}
+:lang(am){--local-face:SelahEthiopic}
+:lang(zh-Hans){--local-face:SelahHans}
+:lang(ja){--local-face:SelahJapanese}
+:lang(ko){--local-face:SelahKorean}
+:lang(yo){--local-face:SelahWorld}
+
+/* Yoruba base letters and their combining accents need the same font. */
+:is(body, h1, h2, h3, select, option, optgroup, .invitation, .invitation strong, .credit, .quote, .ref, blockquote,
+    .citation, #verseRef, #paired-print .print-voice, #paired-print .print-voice a, #paired-print .print-credit,
+    #paired-print.single-reading .invitation, #paired-print.single-reading .invitation strong, a[lang], small[lang]):is(:lang(yo), :lang(am), :lang(ur-Arab), :lang(ja), :lang(ko), :lang(zh-Hans)){
+  font-family:var(--local-face),SelahSans,SelahWorld,system-ui,sans-serif;
+  font-style:normal;
+  letter-spacing:normal;
+}
+:is(h1,h2,h3,blockquote,.quote,.invitation):lang(ur-Arab){line-height:1.8}
+:is(blockquote,.quote,.invitation):lang(ko){word-break:keep-all;overflow-wrap:anywhere}
